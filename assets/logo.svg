@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/>
+  <!-- Top Load Balancer / Gateway Node -->
+  <rect x="46" y="24" width="36" height="16" rx="5" fill="#38BDF8"/>
+  <!-- Connector lines -->
+  <path d="M64 40 L64 52 M36 52 L92 52 M36 52 L36 62 M92 52 L92 62 M36 78 L36 88 M92 78 L92 88 M36 88 L64 88 M92 88 L64 88 M64 88 L64 94" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- App Tier Nodes -->
+  <rect x="22" y="62" width="28" height="16" rx="4" fill="#22C55E"/>
+  <rect x="78" y="62" width="28" height="16" rx="4" fill="#22C55E"/>
+  <!-- Cache / DB Node -->
+  <rect x="44" y="92" width="40" height="16" rx="5" fill="#F59E0B"/>
+</svg>

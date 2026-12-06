@@ -1,0 +1,17 @@
+{
+  "name": "system-design-primer",
+  "displayName": "System Design Primer",
+  "version": "1.0.0",
+  "description": "Architecture design workflow, capacity estimator, codebase scalability auditor, and interactive system-design/OOD coach converted from donnemartin/system-design-primer.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "abdulaaly (derived from donnemartin/system-design-primer, CC BY 4.0)"
+  },
+  "homepage": "https://github.com/donnemartin/system-design-primer",
+  "repository": "https://github.com/abdulaaly/system-design-primer",
+  "suggestedPrompts": [
+    "Design a scalable URL shortener for 10M users with capacity math and trade-offs",
+    "Audit my current backend architecture for single points of failure and scaling bottlenecks",
+    "Run a mock system design interview on designing Twitter's timeline and search"
+  ]
+}
