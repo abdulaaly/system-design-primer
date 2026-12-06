@@ -1,0 +1,17 @@
+name: Feature or Case Study Request
+description: Propose a new system design case study, estimator metric, or skill improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to add or improve?
+      description: E.g., a new distributed systems case study, cache/queue calculator option, or harness integration.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Key Trade-Offs & Acceptance Criteria
+      description: Outline what the agent should check or produce when this capability is active.

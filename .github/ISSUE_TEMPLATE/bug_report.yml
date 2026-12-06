@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a broken link, calculation bug, or skill discovery issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug, unexpected calculation, or broken skill trigger.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Harness / CLI used (e.g., Antigravity, Claude Code, Codex, npx skills):
+        2. Command or prompt run:
+        3. Output observed:
+    validations:
+      required: true
+  - type: input
+    id: benchmark_status
+    attributes:
+      label: Output of `python benchmarks/run_benchmarks.py`
+      placeholder: Paste PASS/FAIL or error snippet

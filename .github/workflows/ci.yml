@@ -1,0 +1,28 @@
+name: Validate Skills & Benchmarks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run plugin spec, link, and estimator benchmarks
+        run: python benchmarks/run_benchmarks.py
+
+      - name: Smoke-test capacity estimator CLI
+        run: |
+          python skills/system-design-architect/scripts/estimate_capacity.py \
+            --dau 10000000 --reads-per-user 10 --writes-per-user 1 \
+            --payload-bytes 1270 --retention-years 3 --availability-nines 99.99 --json

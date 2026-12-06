@@ -1,106 +1,127 @@
-# System Design Primer — AI Agent Skills & Plugin
+<div align="center">
+  <img src="./assets/logo.svg" alt="System Design Primer for AI Agents logo" width="84" height="84" />
+  <h1>System Design Primer for AI Agents</h1>
+  <p><strong>Turn coding agents into battle-tested distributed systems architects.</strong></p>
 
-An AI-agent-ready conversion of [`donnemartin/system-design-primer`](https://github.com/donnemartin/system-design-primer) (CC BY 4.0) packaged for **`skills.sh` (`npx skills`)**, **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI**, and **Cursor**.
+  <p>
+    <a href="./LICENSE.txt"><img src="https://img.shields.io/badge/License-CC%20BY%204.0-blue.svg" alt="License: CC BY 4.0" /></a>
+    <a href="https://github.com/abdulaaly/system-design-primer/stargazers"><img src="https://img.shields.io/github/stars/abdulaaly/system-design-primer?style=flat" alt="GitHub Stars" /></a>
+    <a href="https://github.com/abdulaaly/system-design-primer/actions/workflows/ci.yml"><img src="https://github.com/abdulaaly/system-design-primer/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <img src="https://img.shields.io/badge/Stack-Agent%20Skills%20%7C%20Python%20%7C%20Markdown-0F172A" alt="Tech Stack" />
+    <a href="https://skills.sh/abdulaaly/system-design-primer/system-design-architect"><img src="https://img.shields.io/badge/skills.sh-3%20Skills%20Live-22C55E" alt="skills.sh" /></a>
+  </p>
+</div>
 
-Instead of dumping 64K+ tokens of raw textbook markdown into an agent's context window, this repository structures the primer into **3 progressive-disclosure skills**, a **read-only architect subagent**, **9 targeted reference modules**, and a **deterministic capacity estimation CLI**.
+<!--
+  📸 DEMO VISUAL PLACEHOLDER (ABOVE THE FOLD)
+  Record a crisp 5-second, 1280x720 GIF or PNG side-by-side and place it right here:
+  - Frame 0–2s: User types `/system-design-architect Design a 10M-DAU rate limiter & analytics service`
+  - Frame 2–4s: Agent invokes `estimate_capacity.py` (showing exact QPS, 5-yr TB/TiB storage, 99.99% SLA budget)
+  - Frame 4–5s: Clean Mermaid architecture diagram + CAP/caching trade-offs table rendered in chat.
+  Save as `assets/demo.gif` and replace this comment with:
+  <p align="center"><img src="./assets/demo.gif" alt="5-second demo of system-design-architect in action" width="820" /></p>
+-->
 
 ---
 
-## Install
+## The Why: Pain vs. Solution
 
-### Via `skills.sh` CLI (all supported coding agents)
+| Pain Without This Plugin | Solution With `system-design-primer` |
+| :--- | :--- |
+| Dumping the raw [`donnemartin/system-design-primer`](https://github.com/donnemartin/system-design-primer) repo costs **~64,694 tokens** and floods every turn. | **Progressive disclosure** loads only **`269` tokens** at startup (**99.58% saved**) and pulls focused references on demand. |
+| LLMs guess mental capacity math, confuse `TB` vs. `TiB`, and skip SLA error budgets unless micromanaged. | Built-in [`estimate_capacity.py`](./skills/system-design-architect/scripts/estimate_capacity.py) computes exact QPS, bandwidth, SI/IEC storage, RAM, and SLA downtime in **`0.024 ms`**. |
+| On un-guided prompts, baseline agents routinely omit out-of-scope limits, cache strategies, and component disadvantages (`60%` rubric score). | Guided workflows hit **`100%` (`+40.0 pp` on un-guided design)** while writing **21.7%–49.0% more concise** outputs. |
+
+---
+
+## 30-Second Quickstart
+
+Install all 3 skills into Antigravity, Claude Code, Codex, OpenCode, Gemini CLI, or Cursor via [`skills.sh`](https://skills.sh/abdulaaly/system-design-primer/system-design-architect):
+
 ```bash
 npx skills add abdulaaly/system-design-primer
 ```
 
-Install a single skill for a specific harness:
+Or run the deterministic capacity estimator standalone (zero external dependencies):
+
 ```bash
-npx skills add abdulaaly/system-design-primer --skill system-design-architect
+python skills/system-design-architect/scripts/estimate_capacity.py --dau 10000000 --reads-per-user 10 --writes-per-user 1 --payload-bytes 1270 --retention-years 3 --availability-nines 99.99
 ```
 
-### As an Antigravity Plugin
-Clone or junction into `~/.gemini/config/plugins/system-design-primer/`.
+---
+
+## Key Features
+
+- 🏗️ **4-Step Architecture Workflow (`system-design-architect`):** Enforces *Scope & Out-of-Scope → Deterministic Capacity Math → High-Level & Component Design → Bottlenecks & Trade-offs* before proposing infra.
+- 🧮 **Deterministic Capacity Estimator (`estimate_capacity.py`):** Zero-dependency Python CLI computing average/peak RPS, ingress/egress Mbps, daily/monthly/multi-year SI & IEC storage, 80/20 cache RAM, and nines SLA budgets (`--json` supported).
+- 🔍 **Codebase & RFC Scalability Auditor (`system-design-reviewer`):** Audits live code and schemas for SPOFs, `FLOAT` currency bugs, SQL `BLOB`s, missing indexes, write-behind data loss, unbounded queues without HTTP `503` back pressure, and SQL injection.
+- 🎯 **Interactive Mock Interview & OOD Coach (`system-design-coach`):** Runs step-by-step mock interviews (without spoiling solutions) across all **8 system design case studies**, **6 OOD problems**, and **23 concept drill groups**.
+- 🤖 **Read-Only Subagent (`agents/system-architect.md`):** Drop-in specialist subagent for delegating architecture reviews in multi-agent harnesses.
+- ⚡ **Ultra-Low Context Footprint:** Splits 5,266 lines of textbook prose into 9 modular `references/*.md` files loaded only when needed.
 
 ---
 
-## What's Included
+## How It Works
 
-### Skills (`skills/`)
-1. **`system-design-architect`** — 4-step system design workflow (*Scope & Constraints → Capacity Math → High-Level & Component Design → Bottlenecks & Scaling*) with `scripts/estimate_capacity.py` and 5 focused trade-off references.
-2. **`system-design-reviewer`** — Audits codebases, schemas, APIs, and RFCs against single points of failure, caching hazards, replication lag, async/back-pressure gaps, and the 6-stage iterative scaling progression.
-3. **`system-design-coach`** — Runs interactive mock interviews (without spoiling solutions), walkthroughs of all 8 System Design case studies + 6 OOD problems, and 1-question-at-a-time concept drills.
+```mermaid
+flowchart LR
+    U["User Prompt / Repo"] --> D{"Progressive Discovery\n(269 est. tokens)"}
+    D -->|"Design new system"| A["system-design-architect\n(4-Step Workflow)"]
+    D -->|"Audit code / RFC"| R["system-design-reviewer\n(SPOF & Anti-Pattern Audit)"]
+    D -->|"Practice / Case Study"| C["system-design-coach\n(8 Case Studies + 6 OOD)"]
 
-### Subagent (`agents/`)
-- **`system-architect`** — Read-only architecture specialist for delegated design & scalability reviews.
+    A --> E["estimate_capacity.py\n(Exact QPS, Storage, SLA)"]
+    A --> RA["5 Trade-Off References\n(CAP, DBs, Cache, Async, Latency)"]
+    R --> RR["6-Stage AWS Scaling &\nDisadvantage Checklists"]
+    C --> RC["Case Studies, OOD &\nConcept Drills"]
 
-### Helper Tooling
-- **`skills/system-design-architect/scripts/estimate_capacity.py`** — Deterministic CLI (`--dau`, `--reads-per-user`, `--writes-per-user`, `--payload-bytes`, `--retention-years`, `--peak-multiplier`, `--cache-ratio`, `--availability-nines`, `--json`).
-- **`benchmarks/run_benchmarks.py`** — Reproducible benchmark suite verifying spec compliance, link integrity, estimator accuracy/latency, and token efficiency.
+    E --> OUT["Grounded Architecture,\nMermaid Diagram & Trade-Offs"]
+    RA --> OUT
+    RR --> OUT
+    RC --> OUT
+```
 
 ---
 
-## Measured Benchmarks
+## Real Measured Benchmarks
 
-All figures below were measured directly by [`benchmarks/run_benchmarks.py`](./benchmarks/run_benchmarks.py) against the 15 English source files of `donnemartin/system-design-primer` (`5,266` lines, `258,924` bytes, `~64,694` estimated tokens at ~4 chars/token).
+All benchmarks are reproducible via [`benchmarks/run_benchmarks.py`](./benchmarks/run_benchmarks.py) and [`benchmarks/eval_rubric.py`](./benchmarks/eval_rubric.py).
 
-### 1. Context & Token Efficiency (Progressive Disclosure)
+### 1. Context & Token Efficiency (vs. Raw `donnemartin/system-design-primer` English Corpus)
 
-| Load Tier | Est. Tokens | Reduction vs. Raw Corpus |
+| Load Tier | Est. Tokens (~4 chars/tok) | Reduction vs. Raw Corpus |
 | :--- | ---: | ---: |
 | **Always-loaded discovery** (3 `SKILL.md` frontmatters) | `269` | **99.58% saved** |
-| **Typical active run** (`system-design-architect` + 1 reference) | `~2,323` | **96.41% saved** |
-| **Full distilled plugin** (all 3 skills + all 9 references) | `15,196` | **76.51% saved** |
-| **Raw `donnemartin/system-design-primer` English corpus** | `64,694` | Baseline |
+| **Typical active run** (`system-design-architect` + 1 ref) | `2,323` | **96.41% saved** |
+| **Full distilled plugin** (3 `SKILL.md` + 9 `references/*.md`) | `15,196` | **76.51% saved** |
+| **Raw `system-design-primer` English corpus** (`15` files, `5,266` lines) | `64,694` | Baseline |
 
-### 2. Deterministic Capacity Estimator (`estimate_capacity.py`)
+### 2. Controlled A/B Outcome Benchmarks (Baseline vs. With Plugin, Gemini Flash)
 
-| Benchmark | Measured Result |
-| :--- | :--- |
-| **Accuracy & edge-case checks** (Pastebin, Mint write-heavy, 0-write read-only, negative-input guard) | **3/3 passed**, error guard passed (`0` failures) |
-| **In-process latency** (100 runs) | **0.0234 ms** mean, **0.0351 ms** p95 |
-| **CLI subprocess latency** (`--json`, 10 runs) | **165.84 ms** mean (`149.03 ms` min – `180.18 ms` max) |
-
-### 3. Specification & Portability Verification
-
-| Check | Measured Result |
-| :--- | :--- |
-| **`plugin.json` & `SKILL.md` frontmatter validation** | **3/3 skills PASS**, `0` unknown manifest fields |
-| **Internal relative link integrity** | **11/11 links valid**, `0` broken paths |
-| **`npx -y skills add . --list` (`skills` v1.10.1)** | **3/3 skills discovered** (`system-design-architect`, `system-design-coach`, `system-design-reviewer`) |
-
-Reproduce static & script benchmarks anytime:
-```bash
-python benchmarks/run_benchmarks.py
-# Optional comparison against a local clone of donnemartin/system-design-primer:
-python benchmarks/run_benchmarks.py --raw-repo /path/to/system-design-primer
-```
-
-### 4. Controlled A/B Outcome Benchmarks (Baseline vs. With Plugin)
-
-To test whether the plugin actually changes system-design quality in practice (beyond token savings), we ran **4 controlled A/B tasks (38 objective rubric checks)** on the same **Gemini Flash** subagent runtime:
-- **Baseline (`baseline-control`):** Same model and tools, no access to this plugin.
-- **With Plugin (`plugin-treatment`):** Same model and tools, instructed to follow `SKILL.md`, `references/`, and `estimate_capacity.py`.
-
-| Task | Prompt Style | Baseline | With Plugin | Delta & Practical Difference |
+| Task | Prompt Style | Baseline | With Plugin | Practical Difference |
 | :--- | :--- | :---: | :---: | :--- |
-| **T1: Pastebin / URL-paste** | **Guided** (all metrics explicitly requested) | `10/10` (100%) | `10/10` (100%) | `0.0 pp` — Baseline used 3 ad-hoc shell runs; plugin used 1 `estimate_capacity.py` call & 30.6% fewer lines (`243` vs `350`). |
-| **T2: Payments Service Audit** ([fixture](./benchmarks/fixtures/sample_payments_service.py)) | **Guided** (8 planted flaws + severity + scaling) | `10/10` (100%) | `10/10` (100%) | `0.0 pp` — Plugin caught all 8 flaws in **49.0% fewer lines** (`123` vs `241`) with exact file/line citations. |
-| **T3: Twitter Timeline & Search** | **Guided** (celebrity fanout, hydration, search) | `8/8` (100%) | `8/8` (100%) | `0.0 pp` — Both covered hybrid celebrity fanout, Redis `mget` hydration, and scatter-gather search (`280` vs `288` lines). |
-| **T4: Mint.com Aggregation** | **Un-guided** (realistic open-ended prompt) | `6/10` (60.0%) | `10/10` (100%) | **+40.0 pp** — Baseline omitted out-of-scope boundaries, IEC units (`TiB`/`GiB`), exact SLA downtime budget, and named cache update strategy; plugin was also **21.7% shorter** (`285` vs `364` lines). |
-| **Overall (38 checks)** | **Combined** | **`34/38` (89.5%)** | **`38/38` (100%)** | **+10.5 pp overall** |
+| **T1: Pastebin / URL-paste** | Guided (metrics specified) | `10/10` (100%) | `10/10` (100%) | Plugin used 1 `estimate_capacity.py` call (vs. 3 ad-hoc scripts) & `30.6%` fewer lines (`243` vs `350`). |
+| **T2: Payments Service Audit** ([fixture](./benchmarks/fixtures/sample_payments_service.py)) | Guided (8 planted flaws) | `10/10` (100%) | `10/10` (100%) | Caught all 8 flaws in **`49.0%` fewer lines** (`123` vs `241`) with exact line citations. |
+| **T3: Twitter Timeline & Search** | Guided (fanout & search) | `8/8` (100%) | `8/8` (100%) | Comparable coverage (`280` vs `288` lines). |
+| **T4: Mint.com Aggregation** | **Un-guided** (open-ended) | `6/10` (60.0%) | **`10/10` (100%)** | **`+40.0 pp`** — Baseline skipped out-of-scope bounds, `TiB`/`GiB`, SLA downtime budget, and named cache strategy; plugin was also `21.7%` shorter (`285` vs `364` lines). |
+| **Overall (`38` checks)** | **Combined** | `34/38` (89.5%) | **`38/38` (100%)** | **`+10.5 pp` overall** *(trade-off: `15–26` tool steps vs. `6–12` in baseline)* |
 
-#### Honest Takeaways & Trade-Offs
-- **Biggest real-world win is on normal, un-guided prompts (T4):** When users don't spoon-feed a checklist, the plugin enforces `Scope/Out-of-Scope → Deterministic Capacity Math → CAP & Cache Strategy → SLA Budget → Trade-offs` (+40.0 pp on T4) while keeping outputs tighter.
-- **No magic on already-guided prompts (T1–T3):** A strong base model already hits 100% when every requirement is explicitly named in the prompt.
-- **Latency / step-count cost:** Reading `SKILL.md` + `references/*.md` + running `estimate_capacity.py` took `15–26` agent steps per task vs. `6–12` steps in baseline.
-
-Score your own A/B outputs using the deterministic rubric:
-```bash
-python benchmarks/eval_rubric.py /path/to/ab_results
-```
+### 3. Script Speed & Spec Validation
+- **`estimate_capacity.py`:** `3/3` accuracy cases + negative-input guard passed; **`0.0242 ms`** mean in-process (`0.0359 ms` p95), **`168.91 ms`** mean CLI subprocess (`--json`).
+- **Spec & Links:** `3/3` skills valid, `11/11` relative markdown links valid (`0` broken paths), `3/3` skills discovered by `npx -y skills add . --list` (`skills` v1.10.1).
 
 ---
 
-## License & Attribution
+## Roadmap & Contributing
 
-Licensed under **CC BY 4.0** ([LICENSE.txt](./LICENSE.txt)), derived from [`donnemartin/system-design-primer`](https://github.com/donnemartin/system-design-primer).
+Contributions are welcome! Check [CONTRIBUTING.md](./CONTRIBUTING.md) and grab an open item:
+
+- [ ] Add live `demo.gif` above the fold showing `estimate_capacity.py` + Mermaid output
+- [ ] Add an API Rate Limiter & Token Bucket calculator module (`--rps`, `--burst`, Redis key memory)
+- [ ] Add new solved case studies from the primer backlog (Dropbox, WhatsApp, Uber, Snowflake ID generator, Stock Exchange)
+- [ ] Add `tiktoken` optional exact tokenizer support in `benchmarks/run_benchmarks.py`
+- [ ] Add automated multi-model A/B eval runner (`eval_rubric.py` harness) for CI comparisons
+
+## License
+
+Derived from [`donnemartin/system-design-primer`](https://github.com/donnemartin/system-design-primer) under **CC BY 4.0** — see [LICENSE.txt](./LICENSE.txt).
