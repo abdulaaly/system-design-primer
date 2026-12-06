@@ -68,11 +68,35 @@ All figures below were measured directly by [`benchmarks/run_benchmarks.py`](./b
 | **Internal relative link integrity** | **11/11 links valid**, `0` broken paths |
 | **`npx -y skills add . --list` (`skills` v1.10.1)** | **3/3 skills discovered** (`system-design-architect`, `system-design-coach`, `system-design-reviewer`) |
 
-Reproduce anytime:
+Reproduce static & script benchmarks anytime:
 ```bash
 python benchmarks/run_benchmarks.py
 # Optional comparison against a local clone of donnemartin/system-design-primer:
 python benchmarks/run_benchmarks.py --raw-repo /path/to/system-design-primer
+```
+
+### 4. Controlled A/B Outcome Benchmarks (Baseline vs. With Plugin)
+
+To test whether the plugin actually changes system-design quality in practice (beyond token savings), we ran **4 controlled A/B tasks (38 objective rubric checks)** on the same **Gemini Flash** subagent runtime:
+- **Baseline (`baseline-control`):** Same model and tools, no access to this plugin.
+- **With Plugin (`plugin-treatment`):** Same model and tools, instructed to follow `SKILL.md`, `references/`, and `estimate_capacity.py`.
+
+| Task | Prompt Style | Baseline | With Plugin | Delta & Practical Difference |
+| :--- | :--- | :---: | :---: | :--- |
+| **T1: Pastebin / URL-paste** | **Guided** (all metrics explicitly requested) | `10/10` (100%) | `10/10` (100%) | `0.0 pp` — Baseline used 3 ad-hoc shell runs; plugin used 1 `estimate_capacity.py` call & 30.6% fewer lines (`243` vs `350`). |
+| **T2: Payments Service Audit** ([fixture](./benchmarks/fixtures/sample_payments_service.py)) | **Guided** (8 planted flaws + severity + scaling) | `10/10` (100%) | `10/10` (100%) | `0.0 pp` — Plugin caught all 8 flaws in **49.0% fewer lines** (`123` vs `241`) with exact file/line citations. |
+| **T3: Twitter Timeline & Search** | **Guided** (celebrity fanout, hydration, search) | `8/8` (100%) | `8/8` (100%) | `0.0 pp` — Both covered hybrid celebrity fanout, Redis `mget` hydration, and scatter-gather search (`280` vs `288` lines). |
+| **T4: Mint.com Aggregation** | **Un-guided** (realistic open-ended prompt) | `6/10` (60.0%) | `10/10` (100%) | **+40.0 pp** — Baseline omitted out-of-scope boundaries, IEC units (`TiB`/`GiB`), exact SLA downtime budget, and named cache update strategy; plugin was also **21.7% shorter** (`285` vs `364` lines). |
+| **Overall (38 checks)** | **Combined** | **`34/38` (89.5%)** | **`38/38` (100%)** | **+10.5 pp overall** |
+
+#### Honest Takeaways & Trade-Offs
+- **Biggest real-world win is on normal, un-guided prompts (T4):** When users don't spoon-feed a checklist, the plugin enforces `Scope/Out-of-Scope → Deterministic Capacity Math → CAP & Cache Strategy → SLA Budget → Trade-offs` (+40.0 pp on T4) while keeping outputs tighter.
+- **No magic on already-guided prompts (T1–T3):** A strong base model already hits 100% when every requirement is explicitly named in the prompt.
+- **Latency / step-count cost:** Reading `SKILL.md` + `references/*.md` + running `estimate_capacity.py` took `15–26` agent steps per task vs. `6–12` steps in baseline.
+
+Score your own A/B outputs using the deterministic rubric:
+```bash
+python benchmarks/eval_rubric.py /path/to/ab_results
 ```
 
 ---
