@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "system-design-primer"
+version = "1.0.0"
+description = "Turn AI coding agents into distributed systems architects — 4-step design workflow, zero-dependency capacity estimator, scalability auditor, and interactive system-design/OOD coach."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "CC-BY-4.0" }
+authors = [
+  { name = "abdulaaly" },
+]
+keywords = [
+  "system-design",
+  "system-design-primer",
+  "distributed-systems",
+  "software-architecture",
+  "backend-architecture",
+  "scalability",
+  "capacity-planning",
+  "system-design-interview",
+  "ai-agents",
+  "agent-skills",
+  "claude-code",
+  "cursor",
+  "codex",
+  "gemini-cli",
+  "antigravity",
+  "python-cli",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Architecture",
+  "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://skills.sh/abdulaaly/system-design-primer/system-design-architect"
+Repository = "https://github.com/abdulaaly/system-design-primer"
+Issues = "https://github.com/abdulaaly/system-design-primer/issues"
+Changelog = "https://github.com/abdulaaly/system-design-primer/blob/main/CHANGELOG.md"
+
+[project.scripts]
+estimate-capacity = "estimate_capacity:main"
+
+[tool.setuptools]
+py-modules = ["estimate_capacity"]
+
+[tool.setuptools.package-dir]
+"" = "skills/system-design-architect/scripts"

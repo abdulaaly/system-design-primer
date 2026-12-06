@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="System Design Primer for AI Agents showcase: npx skills add abdulaaly/system-design-primer, estimate_capacity.py live output, 99.58% token savings, and +40.0 pp un-guided design gain">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="960" height="420" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="958" height="418" rx="15" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Header Bar -->
+  <g transform="translate(28, 22)">
+    <!-- Mini Architecture Icon -->
+    <rect x="0" y="2" width="36" height="36" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="12" y="7" width="12" height="5" rx="1.5" fill="#38BDF8"/>
+    <path d="M18 12 L18 16 M10 16 L26 16 M10 16 L10 19 M26 16 L26 19 M10 25 L10 28 M26 25 L26 28 M10 28 L26 28 M18 28 L18 30" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <rect x="5" y="19" width="10" height="6" rx="1.5" fill="#22C55E"/>
+    <rect x="21" y="19" width="10" height="6" rx="1.5" fill="#22C55E"/>
+    <rect x="11" y="29" width="14" height="5" rx="1.5" fill="#F59E0B"/>
+
+    <text x="48" y="20" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">System Design Primer for AI Agents</text>
+    <text x="48" y="37" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">Turn AI coding agents into distributed systems architects.</text>
+
+    <!-- Right Pill -->
+    <rect x="676" y="7" width="228" height="26" rx="13" fill="#0F2942" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="790" y="24" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">v1.0.0  •  3 Skills  •  0 Deps</text>
+  </g>
+
+  <!-- Left Terminal Window -->
+  <rect x="28" y="78" width="566" height="314" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <!-- Terminal Chrome -->
+  <circle cx="48" cy="96" r="5" fill="#EF4444"/>
+  <circle cx="65" cy="96" r="5" fill="#F59E0B"/>
+  <circle cx="82" cy="96" r="5" fill="#22C55E"/>
+  <text x="102" y="100" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">quickstart — skills.sh &amp; estimate_capacity.py</text>
+  <line x1="28" y1="112" x2="594" y2="112" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Terminal Body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    <text x="44" y="138">
+      <tspan fill="#38BDF8" font-weight="700">$</tspan>
+      <tspan fill="#F8FAFC"> npx skills add abdulaaly/system-design-primer</tspan>
+    </text>
+    <text x="44" y="159" fill="#22C55E">✓ Installed 3 skills: architect · reviewer · coach</text>
+
+    <text x="44" y="191">
+      <tspan fill="#38BDF8" font-weight="700">$</tspan>
+      <tspan fill="#E2E8F0"> python skills/.../estimate_capacity.py --dau 10000000 \</tspan>
+    </text>
+    <text x="58" y="210" fill="#94A3B8">--reads-per-user 10 --writes-per-user 1 --availability-nines 99.99</text>
+
+    <text x="44" y="241" fill="#38BDF8" font-weight="700">=== Back-of-the-Envelope Capacity Estimate ===</text>
+    <text x="44" y="263" fill="#CBD5E1">DAU: 10,000,000 | R:W ratio: 10.0:1 | Payload: 1,270 B</text>
+
+    <text x="44" y="288">
+      <tspan fill="#94A3B8">[Traffic]  </tspan>
+      <tspan fill="#F8FAFC">avg 1,273.15 rps | peak (3.0x) </tspan>
+      <tspan fill="#22C55E" font-weight="700">3,819.44 rps</tspan>
+    </text>
+    <text x="44" y="310">
+      <tspan fill="#94A3B8">[Bandwidth]</tspan>
+      <tspan fill="#F8FAFC"> Read 11.76 Mbps | Write 1.18 Mbps</tspan>
+    </text>
+    <text x="44" y="332">
+      <tspan fill="#94A3B8">[Storage]  </tspan>
+      <tspan fill="#F8FAFC">3-yr: </tspan>
+      <tspan fill="#38BDF8" font-weight="700">13.91 TB (12.65 TiB)</tspan>
+      <tspan fill="#F8FAFC"> | Cache: 25.40 GB</tspan>
+    </text>
+    <text x="44" y="354">
+      <tspan fill="#94A3B8">[SLA 99.99%]</tspan>
+      <tspan fill="#FBBF24"> Year: 52m 33.6s | Day: 8.6s</tspan>
+    </text>
+    <text x="44" y="376" fill="#64748B">✓ --json flag supported for agent tool-calling</text>
+  </g>
+
+  <!-- Right KPI Cards -->
+  <!-- Card 1: 99.58% Token Savings -->
+  <rect x="612" y="78" width="320" height="96" rx="12" fill="#0F172A" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="630" y="101" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PROGRESSIVE DISCLOSURE</text>
+  <text x="630" y="138" fill="#22C55E" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">99.58%</text>
+  <text x="748" y="136" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Token Savings</text>
+  <text x="630" y="160" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">269 discovery vs. 64,694 raw corpus tokens</text>
+
+  <!-- Card 2: +40.0 pp Un-guided Design Gain -->
+  <rect x="612" y="187" width="320" height="96" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="630" y="210" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">UN-GUIDED DESIGN (T4 MINT)</text>
+  <text x="630" y="247" fill="#38BDF8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">+40.0 pp</text>
+  <text x="765" y="245" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Rubric Gain</text>
+  <text x="630" y="269" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">100% (10/10) vs. 60.0% baseline · 21.7% shorter</text>
+
+  <!-- Card 3: Deterministic Math -->
+  <rect x="612" y="296" width="320" height="96" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="630" y="319" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">A/B RUBRIC &amp; SPEED</text>
+  <text x="630" y="356" fill="#F59E0B" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">38 / 38</text>
+  <text x="738" y="354" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">100% Pass Rate</text>
+  <text x="630" y="378" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">3 skills + 1 agent · 0.028 ms in-proc estimator</text>
+</svg>

@@ -204,7 +204,23 @@ def print_report(result: dict[str, Any]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="System Design back-of-the-envelope capacity estimator.")
+    parser = argparse.ArgumentParser(
+        description=(
+            "Back-of-the-envelope system design capacity estimator.\n\n"
+            "Computes average/peak QPS, read/write bandwidth, multi-year storage (SI & IEC),\n"
+            "80/20 hot working-set cache RAM, and SLA downtime budgets with zero external dependencies."
+        ),
+        epilog=(
+            "Examples:\n"
+            "  # Pastebin-style workload (10M DAU, 10:1 R:W, 1270 B payload, 3y retention, 99.99% SLA)\n"
+            "  python skills/system-design-architect/scripts/estimate_capacity.py \\\n"
+            "    --dau 10000000 --reads-per-user 10 --writes-per-user 1 --payload-bytes 1270 \\\n"
+            "    --retention-years 3 --availability-nines 99.99\n\n"
+            "  # Emit structured JSON for automated pipelines\n"
+            "  python skills/system-design-architect/scripts/estimate_capacity.py --dau 10000000 --json"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("--dau", type=float, required=True, help="Daily active users.")
     parser.add_argument("--reads-per-user", type=float, default=10.0, help="Average read requests per DAU per day.")
     parser.add_argument("--writes-per-user", type=float, default=1.0, help="Average write requests per DAU per day.")

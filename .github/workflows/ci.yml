@@ -6,23 +6,51 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       - name: Run plugin spec, link, and estimator benchmarks
         run: python benchmarks/run_benchmarks.py
 
-      - name: Smoke-test capacity estimator CLI
+      - name: Smoke-test capacity estimator CLI (--json)
         run: |
           python skills/system-design-architect/scripts/estimate_capacity.py \
             --dau 10000000 --reads-per-user 10 --writes-per-user 1 \
             --payload-bytes 1270 --retention-years 3 --availability-nines 99.99 --json
+
+      - name: Validate eval_rubric.py CLI
+        run: python benchmarks/eval_rubric.py --help
+
+  skills-sh:
+    name: skills.sh Compatibility
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify skills.sh discovery
+        run: npx -y skills add . --list

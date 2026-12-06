@@ -7,7 +7,7 @@
   "author": {
     "name": "abdulaaly (derived from donnemartin/system-design-primer, CC BY 4.0)"
   },
-  "homepage": "https://github.com/donnemartin/system-design-primer",
+  "homepage": "https://skills.sh/abdulaaly/system-design-primer/system-design-architect",
   "repository": "https://github.com/abdulaaly/system-design-primer",
   "suggestedPrompts": [
     "Design a scalable URL shortener for 10M users with capacity math and trade-offs",

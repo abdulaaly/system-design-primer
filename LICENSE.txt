@@ -1,9 +1,0 @@
-Creative Commons Attribution 4.0 International (CC BY 4.0)
-
-This plugin and its distilled reference documents are derived from
-https://github.com/donnemartin/system-design-primer (Copyright 2017 Donne Martin),
-licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
-https://creativecommons.org/licenses/by/4.0/
-
-Original content was restructured and adapted into modular AI agent skills,
-checklists, and Python tooling (estimate_capacity.py and run_benchmarks.py).

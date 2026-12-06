@@ -287,6 +287,54 @@ def bench_spec_and_links() -> dict[str, Any]:
     }
 
 
+def print_summary(report: dict[str, Any]) -> None:
+    """Print a concise human-readable benchmark summary."""
+    spec = report["spec_and_links"]
+    est = report["estimator"]
+    ctx = report["context_efficiency"]
+
+    print("=== System Design Primer Benchmark Summary ===")
+    print(
+        f"Spec & Links : {spec['status']} "
+        f"({spec['skills_validated']} skills, {spec['relative_links_checked']} relative links, "
+        f"{spec['issues_count']} issues)"
+    )
+    for issue in spec["issues"]:
+        print(f"  - Issue: {issue}")
+
+    print(
+        f"Estimator    : {est['accuracy_cases_passed']}/{est['accuracy_cases_total']} accuracy cases | "
+        f"error guard: {'PASS' if est['error_guard_passed'] else 'FAIL'}"
+    )
+    for fail in est["failures"]:
+        print(f"  - Failure: {fail}")
+    print(
+        f"  Latency    : in-proc {est['in_process_latency_ms']['mean']} ms mean "
+        f"(p95 {est['in_process_latency_ms']['p95']} ms) | "
+        f"CLI {est['cli_subprocess_latency_ms']['mean']} ms mean"
+    )
+
+    print(
+        f"Context      : {ctx['always_loaded_discovery_est_tokens']} always-loaded discovery tokens | "
+        f"{ctx['plugin_total_markdown_est_tokens']} total plugin markdown tokens"
+    )
+    for skill in ctx["skills"]:
+        ref_label = "ref" if skill["references_count"] == 1 else "refs"
+        print(
+            f"  - {skill['skill']}: {skill['skill_md_est_tokens']} SKILL.md tokens + "
+            f"{skill['references_total_est_tokens']} ref tokens ({skill['references_count']} {ref_label})"
+        )
+
+    if "reduction_metrics" in ctx:
+        rm = ctx["reduction_metrics"]
+        raw = ctx["raw_repo_english_corpus"]
+        print(
+            f"Raw Corpus   : {raw['est_tokens']} est. tokens ({raw['files_counted']} files, {raw['lines']} lines) -> "
+            f"discovery saved {rm['discovery_vs_raw_percent_saved']}%, "
+            f"active (skill+1 ref) saved {rm['typical_skill_plus_1_ref_vs_raw_percent_saved']}%"
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run benchmarks for system-design-primer plugin.")
     parser.add_argument("--raw-repo", type=pathlib.Path, default=None, help="Optional path to cloned donnemartin/system-design-primer repo.")
@@ -303,7 +351,7 @@ def main() -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print(json.dumps(report, indent=2))
+        print_summary(report)
     return 0 if report["spec_and_links"]["status"] == "PASS" and not report["estimator"]["failures"] else 1
 
 

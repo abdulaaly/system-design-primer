@@ -3,21 +3,48 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .venv/
 venv/
+
+# Build & Packaging Artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+*.whl
 
 # Environment & Secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.crt
+*.secret
+secrets.*
+credentials.json
+.secrets/
 
 # Node / JS
 node_modules/
 
 # OS & Editors
 .DS_Store
+._*
+Desktop.ini
 Thumbs.db
+ehthumbs.db
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 *.log

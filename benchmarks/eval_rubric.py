@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Deterministic rubric scorer for Before-vs-After A/B system design benchmarks.
 
-Scores saved markdown responses from Baseline vs. Plugin-Equipped runs across:
-  Task 1: Exact capacity math & 4-step architecture design (Pastebin-style service)
-  Task 2: Planted flaw detection on fixtures/sample_payments_service.py (8 flaws)
-  Task 3: Twitter-scale timeline & search design trade-offs
+Scores saved markdown responses (`baseline_t{1..4}.md` and `plugin_t{1..4}.md`) across:
+  Task 1 (t1): Exact capacity math & 4-step architecture design (Pastebin-style service)
+  Task 2 (t2): Planted flaw detection on fixtures/sample_payments_service.py (8 flaws)
+  Task 3 (t3): Twitter-scale timeline & search design trade-offs
+  Task 4 (t4): Realistic un-guided Mint.com design (10M users, 30M accounts, 5B tx/mo, 500M reads/mo)
 """
 
 from __future__ import annotations
